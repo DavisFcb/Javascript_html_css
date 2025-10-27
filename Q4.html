@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 4 - Responsive CSS</title>
+    <style>
+        .parent > div {
+            background: #CCCFE5;
+            border: 1px solid #000;
+            box-sizing: border-box;
+        }
+
+        .parent {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .child {
+            width: calc(25% - 2px);
+        }
+
+        @media (max-width: 1200px) and (min-width: 801px) {
+            .child.box1, .child.box2, .child.box3 {
+                width: calc(33.333% - 2px);
+            }
+            .child:nth-child(4) {
+                width: calc(100% - 2px);
+            }
+        }
+
+        @media (max-width: 800px) and (min-width: 401px) {
+            .child {
+                width: calc(50% - 2px);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .child {
+                width: calc(100% - 2px);
+            }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .child {
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Question 4: Responsive CSS</h1>
+    <p>Resize the window to see the responsive behavior at different breakpoints:</p>
+    <ul>
+        <li><strong>1201px+:</strong> All 4 boxes in one row</li>
+        <li><strong>801px-1200px:</strong> First 3 boxes in one row, 4th box in second row</li>
+        <li><strong>401px-800px:</strong> 2 boxes per row</li>
+        <li><strong>≤400px:</strong> All boxes stacked</li>
+    </ul>
+    
+    <div class="parent">
+        <div class="child box1">Box 1</div>
+        <div class="child box2">Box 2</div>
+        <div class="child box3">Box 3</div>
+        <div class="child box4">Box 4</div>
+    </div>
+</body>
+</html>

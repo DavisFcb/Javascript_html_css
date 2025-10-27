@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 7 - JavaScript Data Layer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .demo-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .product-info-ux2dot0__sub_info {
+            color: #666;
+            font-size: 0.9em;
+        }
+        #manufacturer_number {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Question 7: JavaScript Data Layer / RegEx</h1>
+    
+    <p><strong>Task:</strong> Check if product name contains "Staples" and add brand element after manufacturer number.</p>
+    
+    <div class="demo-section">
+        <h3>Demo Section:</h3>
+        <p>Manufacturer Number: <span id="manufacturer_number">12345-ABC</span></p>
+        
+        <button onclick="testWithStaples()">Test with Staples Product</button>
+        <button onclick="testWithoutStaples()">Test with Non-Staples Product</button>
+        <button onclick="resetDemo()">Reset Demo</button>
+    </div>
+
+
+    <script>
+        window.Analytics = {
+            tracking: {
+                item: {
+                    name: ''
+                }
+            }
+        };
+
+        function executeStaplesCheck() {
+            if (window.Analytics && window.Analytics.tracking && window.Analytics.tracking.item && window.Analytics.tracking.item.name) {
+                const productName = window.Analytics.tracking.item.name;
+                
+                if (/Staples/i.test(productName)) {
+                    const manufacturerElement = document.querySelector('#manufacturer_number');
+                    if (manufacturerElement) {
+
+                        const existingSeparator = manufacturerElement.nextElementSibling;
+                        if (existingSeparator && existingSeparator.textContent === ' | ') {
+                            return; 
+                        }
+                        
+                        const separator = document.createElement('span');
+                        separator.setAttribute('aria-hidden', 'true');
+                        separator.className = 'product-info-ux2dot0__sub_info';
+                        separator.textContent = ' | ';
+                        
+                        const brandSpan = document.createElement('span');
+                        brandSpan.className = 'product-info-ux2dot0__sub_info';
+                        brandSpan.textContent = 'Staples Brand';
+                        
+                        manufacturerElement.insertAdjacentElement('afterend', separator);
+                        separator.insertAdjacentElement('afterend', brandSpan);
+                    }
+                }
+            }
+        }
+
+        function testWithStaples() {
+            resetDemo();
+            window.Analytics.tracking.item.name = 'Staples Universal Stylus Pencil';
+            executeStaplesCheck();
+            alert('Product name set to: "Staples Universal Stylus Pencil"\nCheck the manufacturer number area!');
+        }
+
+        function testWithoutStaples() {
+            resetDemo();
+            window.Analytics.tracking.item.name = 'Generic Touch Screen Stylus';
+            executeStaplesCheck();
+            alert('Product name set to: "Generic Touch Screen Stylus"\nNo brand element should be added.');
+        }
+
+        function resetDemo() {
+            const manufacturerElement = document.querySelector('#manufacturer_number');
+            if (manufacturerElement) {
+
+                let nextElement = manufacturerElement.nextElementSibling;
+                while (nextElement && nextElement.className === 'product-info-ux2dot0__sub_info') {
+                    const toRemove = nextElement;
+                    nextElement = nextElement.nextElementSibling;
+                    toRemove.remove();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 2 - CSS Gray Divs</title>
+    <style>
+        .gray.light .light {
+            background-color: #DCDCDC; 
+        }
+
+        .gray.light .medium {
+            background-color: #A9A9A9;
+        }
+
+        .gray.light .dark {
+            background-color: #696969; 
+        }
+
+        .gray.dark .light {
+            background-color: #DCDCDC; 
+        }
+
+        .gray.dark .medium {
+            background-color: #A9A9A9; 
+        }
+
+        .gray.dark .dark {
+            background-color: #696969; 
+        }
+
+        .gray {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #000;
+        }
+        .gray div {
+            padding: 10px;
+            margin: 5px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Question 2: CSS Gray Divs</h1>
+    
+    <div class="gray light">    
+        <div class="light">Light Gray</div>
+        <div class="medium">Medium Gray</div>
+        <div class="dark">Dark Gray</div>
+    </div>
+    
+    <div class="gray dark">    
+        <div class="light">Light Gray</div>
+        <div class="medium">Medium Gray</div>
+        <div class="dark">Dark Gray</div>
+    </div>
+</body>
+</html>

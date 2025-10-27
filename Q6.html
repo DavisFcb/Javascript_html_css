@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 6 - JavaScript Object Matching</title>
+    <style>
+        #q_offering .found { color: #C10000; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .highlight {
+            background-color: #fffacd;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Question 6: JavaScript List Comparision</h1>
+    
+    <button onclick="matchListProperties()">Match List Properties</button>
+    <button onclick="resetList()">Reset List</button>
+    
+    <ul id="q_offering">
+        <li>A/B_Multivariate_Testing</li>
+        <li>Best_Practices</li>
+        <li>Development</li>
+        <li>How_Tos</li>
+        <li>IT</li>
+        <li>Marketing</li>
+        <li>Success_Stories</li>
+    </ul>
+
+    <script>
+        function matchListProperties() {
+            const listItems = document.querySelectorAll('#q_offering li');
+            const findOffering = { "Best_Practices": "1002", "Success_Stories": "1007" };
+
+            listItems.forEach(li => {
+                const text = li.innerText;
+                if (findOffering.hasOwnProperty(text)) {
+                    console.log(findOffering[text]);
+                    li.classList.add('found');
+                }
+            });
+        }
+
+        function resetList() {
+            const listItems = document.querySelectorAll('#q_offering li');
+            listItems.forEach(li => {
+                li.classList.remove('found');
+            });
+        }
+    </script>
+</body>
+</html>

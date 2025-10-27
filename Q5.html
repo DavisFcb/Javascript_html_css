@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 5 - JavaScript List Text</title>
+    <style>
+        #q_offering .found {
+            color: #C10000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Question 5: JavaScript List Text</h1>
+
+    <p>Click the button to display the list text:</p>
+    <button onclick="printListInnerText()">Print List Text to Console</button>
+
+    <ul id="q_offering">
+        <li>A/B_Multivariate_Testing</li>
+        <li>Best_Practices</li>
+        <li>Development</li>
+        <li>How_Tos</li>
+        <li>IT</li>
+        <li>Marketing</li>
+        <li>Success_Stories</li>
+    </ul>
+
+    <script>
+        function printListInnerText() {
+            const items = document.querySelectorAll('#q_offering li');
+            const texts = Array.from(items).map(li => li.innerText);
+            console.log(texts.join(', '));
+        }
+    </script>
+</body>
+
+</html>
